@@ -1,0 +1,26 @@
+const service = require('../services/activityService');
+const bookingService = require('../services/activityBookingService');
+const asyncHandler = require('../utils/asyncHandler');
+const ApiResponse = require('../utils/ApiResponse');
+const reply = (status, message, action) => asyncHandler(async (req, res) => res.status(status).json(new ApiResponse(status, await action(req), message)));
+exports.listTypes = reply(200, '', () => service.listTypes());
+exports.createType = reply(201, 'تمت إضافة نوع النشاط', (req) => service.createType(req.body));
+exports.listAdmin = reply(200, '', (req) => service.getAdminList(req.query));
+exports.getAdmin = reply(200, '', (req) => service.getAdmin(req.params.id));
+exports.create = reply(201, 'تمت إضافة النشاط', (req) => service.create(req.body));
+exports.update = reply(200, 'تم تحديث النشاط', (req) => service.update(req.params.id, req.body));
+exports.remove = reply(200, 'تم حذف النشاط', (req) => service.remove(req.params.id));
+exports.uploadImages = reply(201, 'تم رفع الصور', (req) => service.addImages(req.params.id, req.files));
+exports.removeImage = reply(200, 'تم حذف الصورة', (req) => service.removeImage(req.params.id, req.params.imageId));
+exports.reorderImages = reply(200, 'تم ترتيب الصور', (req) => service.reorderImages(req.params.id, req.body.order));
+exports.addPeriod = reply(201, 'تمت إضافة فترة السعر', (req) => service.addPeriod(req.params.id, req.body));
+exports.removePeriod = reply(200, 'تم حذف فترة السعر', (req) => service.removePeriod(req.params.periodId));
+exports.addChildRule = reply(201, 'تمت إضافة فئة الأطفال', (req) => service.addChildRule(req.params.id, req.body));
+exports.removeChildRule = reply(200, 'تم حذف فئة الأطفال', (req) => service.removeChildRule(req.params.ruleId));
+exports.listPublic = reply(200, '', (req) => service.getPublicList(req.query));
+exports.getPublic = reply(200, '', (req) => service.getPublic(req.params.id));
+
+exports.quote = reply(200, '', (req) => bookingService.getQuote({ activityId: req.params.id, date: req.query.date, adults: req.query.adults, children: req.query.children, childrenAges: req.query.children_ages ? String(req.query.children_ages).split(',') : undefined }).then(({ adultPrice, childrenTotal, total, price }) => ({ adultPrice, childrenTotal, total, price })));
+exports.createBooking = reply(201, 'تم تسجيل طلب النشاط بنجاح', (req) => bookingService.create(req.body));
+exports.listBookings = reply(200, '', (req) => bookingService.listAdmin(req.query));
+exports.updateBookingStatus = reply(200, 'تم تحديث حالة طلب النشاط', (req) => bookingService.updateStatus(req.params.id, req.body.status));

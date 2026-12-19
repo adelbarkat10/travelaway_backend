@@ -1,0 +1,19 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage/
+
+# Runtime uploads are environment data, not application source.
+uploads/*
+!uploads/.gitkeep
+!uploads/program-documents/
+!uploads/program-pages/
+uploads/program-documents/*
+uploads/program-pages/*
+!uploads/program-documents/travel-away-aroya-cruise.pdf
+!uploads/program-documents/travel-away-istanbul-2026.pdf
+!uploads/program-pages/aroya-cruise-page-*.jpg
+!uploads/program-pages/istanbul-2026-page-*.jpg

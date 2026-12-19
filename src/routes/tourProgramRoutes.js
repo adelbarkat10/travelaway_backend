@@ -1,0 +1,15 @@
+const express = require('express');
+const router = express.Router();
+const controller = require('../controllers/tourProgramController');
+const protect = require('../middleware/authMiddleware');
+const upload = require('../middleware/uploadMiddleware');
+const pdfUpload = require('../middleware/pdfUploadMiddleware');
+router.get('/admin/list', protect, controller.listAdmin);
+router.post('/admin/upload-images', protect, upload.array('images', 10), upload.validateImages, controller.uploadImages);
+router.post('/admin/upload-document', protect, pdfUpload.single('document'), pdfUpload.validatePdf, controller.uploadDocument);
+router.post('/admin', protect, controller.create);
+router.put('/admin/:id', protect, controller.update);
+router.delete('/admin/:id', protect, controller.remove);
+router.get('/:slug', controller.getPublic);
+router.get('/', controller.listPublic);
+module.exports = router;
